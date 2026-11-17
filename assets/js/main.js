@@ -267,6 +267,7 @@ function closeProjectModal() {
 function openCvModal() {
   const modal = document.getElementById('cv-modal');
   if (modal) {
+    switchCvTab('pdf'); // Langsung tampilkan dokumen PDF asli Krisna
     modal.classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
   }
@@ -288,35 +289,45 @@ function switchCvTab(tab) {
 
   if (!webView || !pdfView) return;
 
-  if (tab === 'web') {
+  if (tab === 'pdf') {
+    // Tampilkan PDF langsung
+    pdfView.classList.remove('hidden');
+    webView.classList.add('hidden');
+    if (tabPdf) {
+      tabPdf.classList.add('bg-terracotta', 'text-cream', 'border-charcoal', 'shadow-retro-sm');
+      tabPdf.classList.remove('bg-white', 'text-charcoal', 'border-transparent');
+    }
+    if (tabWeb) {
+      tabWeb.classList.remove('bg-terracotta', 'text-cream', 'border-charcoal', 'shadow-retro-sm');
+      tabWeb.classList.add('bg-white', 'text-charcoal', 'border-transparent');
+    }
+  } else {
+    // Tampilan teks/web
     webView.classList.remove('hidden');
     pdfView.classList.add('hidden');
     if (tabWeb) {
-      tabWeb.classList.add('bg-terracotta', 'text-cream', 'shadow-retro-sm');
-      tabWeb.classList.remove('bg-white', 'text-charcoal');
+      tabWeb.classList.add('bg-terracotta', 'text-cream', 'border-charcoal', 'shadow-retro-sm');
+      tabWeb.classList.remove('bg-white', 'text-charcoal', 'border-transparent');
     }
     if (tabPdf) {
-      tabPdf.classList.remove('bg-terracotta', 'text-cream', 'shadow-retro-sm');
-      tabPdf.classList.add('bg-white', 'text-charcoal');
-    }
-  } else {
-    webView.classList.add('hidden');
-    pdfView.classList.remove('hidden');
-    if (tabPdf) {
-      tabPdf.classList.add('bg-terracotta', 'text-cream', 'shadow-retro-sm');
-      tabPdf.classList.remove('bg-white', 'text-charcoal');
-    }
-    if (tabWeb) {
-      tabWeb.classList.remove('bg-terracotta', 'text-cream', 'shadow-retro-sm');
-      tabWeb.classList.add('bg-white', 'text-charcoal');
+      tabPdf.classList.remove('bg-terracotta', 'text-cream', 'border-charcoal', 'shadow-retro-sm');
+      tabPdf.classList.add('bg-white', 'text-charcoal', 'border-transparent');
     }
   }
 }
 
 function printCv() {
-  // Ensure web view is active for printing
-  switchCvTab('web');
-  window.print();
+  // Jika sedang di tab web, cetak web. Jika tidak, buka PDF untuk dicetak
+  const pdfIframe = document.querySelector('#cv-pdf-view iframe');
+  if (pdfIframe && !document.getElementById('cv-pdf-view').classList.contains('hidden')) {
+    try {
+      pdfIframe.contentWindow.print();
+    } catch (e) {
+      window.open('assets/cv/CV - Krisna Bagus Pratama.pdf', '_blank');
+    }
+  } else {
+    window.print();
+  }
 }
 
 // 9. Certificate Preview Modal
