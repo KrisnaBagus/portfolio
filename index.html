@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="description" content="Portfolio of Krisna Bagus Pratama — Full-Stack Developer & Computer Science Undergraduate at BINUS University. BNSP Certified Junior Programmer."/>
+  <meta name="author" content="Krisna Bagus Pratama"/>
+  <meta name="theme-color" content="#FAF8F5"/>
+  <title>Krisna Bagus Pratama — Portfolio</title>
+
+  <!-- Google Fonts: Fraunces, Bricolage Grotesque, DM Sans, DM Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            charcoal: '#1F1F23',
+            darkest: '#111113',
+            terracotta: '#D95D39',
+            'terracotta-dark': '#BE4D2B',
+            cobalt: '#2563EB',
+          },
+          fontFamily: {
+            fraunces: ['Fraunces', 'serif'],
+            bricolage: ['"Bricolage Grotesque"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"DM Mono"', 'monospace'],
+          },
+          boxShadow: {
+            retro: '4px 4px 0px #1F1F23',
+            'retro-sm': '2px 2px 0px #1F1F23',
+            'retro-lg': '6px 6px 0px #1F1F23',
+            'retro-white': '4px 4px 0px #FAF8F5',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS (Responsive enhancements, print rules, animations) -->
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-cream font-sans text-charcoal antialiased selection:bg-terracotta selection:text-cream">
+
+  <!-- Retro Toast Notification -->
+  <div id="retro-toast" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[100] transform transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 bg-cream border-[1.5px] border-charcoal shadow-retro rounded-lg translate-y-28 opacity-0 max-w-[90vw] sm:max-w-md">
+    <span class="material-symbols-outlined text-terracotta text-[22px] flex-shrink-0">check_circle</span>
+    <span id="toast-message" class="font-mono text-xs font-medium text-charcoal break-all">Teks berhasil disalin!</span>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 w-full z-40 bg-cream/95 backdrop-blur-md border-b-[1.5px] border-charcoal">
+    <div class="h-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a class="font-fraunces text-lg sm:text-xl font-bold tracking-tight text-charcoal flex items-center group" href="#">
+        <span class="truncate">Krisna Bagus Pratama</span>
+        <span class="text-terracotta text-2xl leading-none ml-0.5 group-hover:scale-125 transition-transform">.</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-mono text-xs uppercase tracking-wider font-medium text-zinc-600">
+        <a class="hover:text-terracotta transition-colors py-1" href="#about">About</a>
+        <a class="hover:text-terracotta transition-colors py-1" href="#experience">Experience</a>
+        <a class="hover:text-terracotta transition-colors py-1" href="#projects">Projects</a>
+        <a class="hover:text-terracotta transition-colors py-1" href="#certificates">Certificates</a>
+        <a class="hover:text-terracotta transition-colors py-1" href="#contact">Contact</a>
+      </nav>
+
+      <!-- Header Action & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- LinkedIn Desktop Pill -->
+        <a class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-xs font-medium uppercase text-cream bg-terracotta border-[1.5px] border-charcoal rounded-full shadow-retro-sm hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-150" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+          <span>LinkedIn</span>
+          <span class="text-xs">↗</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro-sm text-charcoal hover:bg-stone-100 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t-[1.5px] border-charcoal bg-cream/98 backdrop-blur-md px-5 py-6 shadow-retro-lg space-y-4">
+      <nav class="flex flex-col space-y-3 font-mono text-sm uppercase tracking-wider font-medium text-charcoal">
+        <a class="mobile-nav-link py-2 px-3 hover:bg-stone-100 rounded-md transition-colors flex items-center justify-between" href="#about">
+          <span>About Me</span>
+          <span class="material-symbols-outlined text-terracotta text-[18px]">arrow_forward</span>
+        </a>
+        <a class="mobile-nav-link py-2 px-3 hover:bg-stone-100 rounded-md transition-colors flex items-center justify-between" href="#experience">
+          <span>Work Experience</span>
+          <span class="material-symbols-outlined text-terracotta text-[18px]">arrow_forward</span>
+        </a>
+        <a class="mobile-nav-link py-2 px-3 hover:bg-stone-100 rounded-md transition-colors flex items-center justify-between" href="#projects">
+          <span>Selected Projects</span>
+          <span class="material-symbols-outlined text-terracotta text-[18px]">arrow_forward</span>
+        </a>
+        <a class="mobile-nav-link py-2 px-3 hover:bg-stone-100 rounded-md transition-colors flex items-center justify-between" href="#certificates">
+          <span>Certifications</span>
+          <span class="material-symbols-outlined text-terracotta text-[18px]">arrow_forward</span>
+        </a>
+        <a class="mobile-nav-link py-2 px-3 hover:bg-stone-100 rounded-md transition-colors flex items-center justify-between" href="#contact">
+          <span>Get in Touch</span>
+          <span class="material-symbols-outlined text-terracotta text-[18px]">arrow_forward</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Actions -->
+      <div class="pt-4 border-t border-stone-300 flex flex-col gap-2.5">
+        <button onclick="openCvModal(); closeMobileMenu();" class="w-full py-2.5 px-4 font-mono text-xs uppercase font-medium text-charcoal bg-white border-[1.5px] border-charcoal rounded-md shadow-retro-sm flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-terracotta text-[18px]">visibility</span>
+          <span>View Curriculum Vitae</span>
+        </button>
+        <a href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 font-mono text-xs uppercase font-medium text-cream bg-terracotta border-[1.5px] border-charcoal rounded-md shadow-retro-sm flex items-center justify-center gap-2">
+          <span>Connect on LinkedIn</span>
+          <span class="text-xs">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-16">
+    <!-- Hero Section (2-Column Editorial Split) -->
+    <section class="w-full border-b-[1.5px] border-charcoal overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          
+          <!-- Left Column: Bio & Core CTAs -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-5 sm:gap-6 reveal active">
+            <!-- Monospace Eyebrow Badge -->
+            <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 bg-stone-100 border-[1.5px] border-charcoal rounded-full shadow-retro-sm max-w-full">
+              <span class="w-2 h-2 rounded-full bg-cobalt inline-block animate-pulse flex-shrink-0"></span>
+              <span class="font-mono text-[11px] sm:text-xs font-medium uppercase tracking-wider text-charcoal truncate">COMPUTER SCIENCE · BINUS UNIVERSITY</span>
+            </div>
+
+            <!-- Headline & Dynamic Role Bar -->
+            <div class="space-y-2 w-full">
+              <h1 class="font-fraunces font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] text-charcoal break-words">
+                Krisna Bagus Pratama<span class="text-terracotta">.</span>
+              </h1>
+              <div class="flex items-center gap-2 pt-1 flex-wrap">
+                <span class="font-mono text-xs uppercase tracking-widest text-zinc-500 font-medium">[ROLE]:</span>
+                <span id="role-text" class="font-mono text-sm sm:text-base font-semibold text-terracotta transition-opacity duration-300 min-h-[1.5rem] flex items-center">
+                  Full-Stack Developer
+                </span>
+              </div>
+            </div>
+
+            <!-- Bio Narrative -->
+            <p class="font-sans text-base sm:text-lg text-zinc-700 max-w-2xl leading-relaxed">
+              Full-Stack Developer &amp; Computer Science undergraduate at Bina Nusantara University, passionate about building reliable web systems, modular APIs, and solving practical operational problems.
+            </p>
+
+            <!-- Primary CTAs (Mobile Responsive Stacking) -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto pt-1">
+              <a class="inline-flex items-center justify-center gap-2 px-6 py-3 font-mono text-xs uppercase font-medium text-cream bg-terracotta border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-center" href="#projects">
+                <span>Explore my projects ↓</span>
+              </a>
+              <a class="inline-flex items-center justify-center gap-2 px-6 py-3 font-mono text-xs uppercase font-medium text-charcoal bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-center" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-cobalt text-[18px]">handshake</span>
+                <span>Let’s connect on LinkedIn</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </div>
+
+            <!-- Secondary CV Action Bar -->
+            <div class="flex items-center flex-wrap gap-2.5 sm:gap-3 pt-1 w-full sm:w-auto">
+              <button type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 font-mono text-xs uppercase font-medium text-charcoal bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro-sm hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all" onclick="openCvModal()">
+                <span class="material-symbols-outlined text-terracotta text-[16px]">visibility</span>
+                <span>View CV</span>
+              </button>
+              <button type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 font-mono text-xs uppercase font-medium text-charcoal bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro-sm hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all" onclick="printCv()">
+                <span class="material-symbols-outlined text-zinc-700 text-[16px]">print</span>
+                <span>Print / Save CV</span>
+              </button>
+            </div>
+
+            <!-- Core Stack Strip -->
+            <div class="w-full pt-4 border-t border-stone-300 flex flex-col gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Core Stack</span>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-white border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md shadow-retro-sm hover:bg-terracotta hover:text-cream transition-colors cursor-default">PHP</span>
+                <span class="px-3 py-1 bg-white border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md shadow-retro-sm hover:bg-terracotta hover:text-cream transition-colors cursor-default">Laravel</span>
+                <span class="px-3 py-1 bg-white border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md shadow-retro-sm hover:bg-terracotta hover:text-cream transition-colors cursor-default">MySQL</span>
+                <span class="px-3 py-1 bg-white border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md shadow-retro-sm hover:bg-terracotta hover:text-cream transition-colors cursor-default">JavaScript</span>
+                <span class="px-3 py-1 bg-white border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md shadow-retro-sm hover:bg-terracotta hover:text-cream transition-colors cursor-default">Java</span>
+                <span class="px-3 py-1 bg-white border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md shadow-retro-sm hover:bg-terracotta hover:text-cream transition-colors cursor-default">Python</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Portrait with Retro Badges -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end reveal active pt-4 pb-2">
+            <div class="relative w-full max-w-[280px] sm:max-w-[340px] md:max-w-[370px] aspect-square mx-auto lg:mr-4">
+              <!-- Geometric Backing Card -->
+              <div class="absolute inset-0 bg-[#F5EEDB] border-[2px] border-charcoal rounded-full translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3"></div>
+              
+              <!-- Clean Portrait Frame with developer portrait photo and local fallback -->
+              <div class="relative w-full h-full rounded-full overflow-hidden border-[2px] border-charcoal bg-stone-100 shadow-retro">
+                <img 
+                  alt="Krisna Bagus Pratama" 
+                  class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" 
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrA5oHuDxNXE_t0LeX1iQPS0oLYGn3GxIYcL10gkkn04UvPZuUrFrGwcXF7Mc4K20ZSFkd-2w43eii87msLZmLY2k9KCGvGP4k78bOqQgyxlKaPTOI6GIDq6QRECESAvNAGgfOZYm_MEKIP9IDuvlIjsgwxYW7XW5MN3ZskekuhE-ozwaqDaiRnZfX9MfX3Acat-yolwZU2nk0wobMaQ6H-jTN6OfCX8jhSI44O4YUe7"
+                  onerror="this.onerror=null; this.src='assets/images/profile-placeholder.svg';"
+                />
+              </div>
+
+              <!-- Floating Retro Status Tags (Responsive Positioning) -->
+              <!-- Badge 1: Role -->
+              <div class="absolute -top-2 left-0 sm:-left-3 md:-left-4 bg-white border-[1.5px] border-charcoal px-2.5 sm:px-3 py-1 rounded-md shadow-retro-sm flex items-center gap-1.5 sm:gap-2">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-cobalt"></span>
+                </span>
+                <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase text-charcoal">Full-Stack Dev</span>
+              </div>
+
+              <!-- Badge 2: BNSP -->
+              <div class="absolute top-1/4 right-0 sm:-right-3 md:-right-5 bg-white border-[1.5px] border-charcoal px-2.5 sm:px-3 py-1 rounded-md shadow-retro-sm flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-terracotta text-[15px] sm:text-[16px]">verified</span>
+                <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase text-charcoal">BNSP Certified</span>
+              </div>
+
+              <!-- Badge 3: Stack -->
+              <div class="absolute -bottom-2 left-1 sm:left-3 md:left-4 bg-white border-[1.5px] border-charcoal px-2.5 sm:px-3 py-1 rounded-md shadow-retro-sm flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-charcoal text-[15px] sm:text-[16px]">terminal</span>
+                <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase text-charcoal">PHP &amp; Laravel</span>
+              </div>
+
+              <!-- Badge 4: BINUS -->
+              <div class="absolute bottom-8 right-0 sm:-right-2 md:-right-4 bg-stone-100 border-[1.5px] border-charcoal px-2.5 sm:px-3 py-1 rounded-md shadow-retro-sm flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-cobalt text-[15px] sm:text-[16px]">school</span>
+                <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase text-charcoal">BINUS Univ</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me & Education Section (#about) -->
+    <section class="w-full border-b-[1.5px] border-charcoal" id="about">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          
+          <!-- Left Column: Narrative & Education Timeline -->
+          <div class="lg:col-span-6 flex flex-col gap-6 reveal active">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider font-medium text-terracotta mb-2">01 / BACKGROUND</div>
+              <h2 class="font-bricolage text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">About Me</h2>
+            </div>
+            
+            <div class="space-y-4 font-sans text-base text-zinc-700 leading-relaxed">
+              <p>
+                Saya adalah mahasiswa program sarjana Ilmu Komputer (Computer Science) di <strong class="text-charcoal font-semibold">Universitas Bina Nusantara (BINUS @Malang)</strong> yang memiliki fokus mendalam pada Full-Stack Web Development, Software Engineering, dan perancangan sistem berbasis data.
+              </p>
+              <p>
+                Sebelum perkuliahan, saya menempuh pendidikan vokasi Rekayasa Perangkat Lunak (RPL) di <strong class="text-charcoal font-semibold">SMK TI Bali Global Denpasar</strong>. Melalui uji kompetensi nasional, saya resmi meraih sertifikasi profesi sebagai <strong class="text-charcoal font-semibold">BNSP Certified Junior Programmer</strong>.
+              </p>
+              <p>
+                Prinsip pengembangan saya berfokus pada arsitektur kode bersih, skema database relasional yang terstruktur rapi, serta antarmuka web yang responsif, cepat, dan nyaman diakses dari perangkat apapun.
+              </p>
+            </div>
+
+            <!-- Education Timeline Card -->
+            <div class="bg-white border-[1.5px] border-charcoal rounded-lg p-5 sm:p-6 shadow-retro space-y-4">
+              <div class="flex items-center justify-between border-b-[1.5px] border-charcoal pb-3 flex-wrap gap-2">
+                <span class="font-mono text-xs uppercase tracking-wider font-medium text-charcoal flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-terracotta">school</span>
+                  Academic Milestones
+                </span>
+                <span class="font-mono text-[11px] uppercase text-zinc-500 font-medium">Verified Records</span>
+              </div>
+              
+              <div class="space-y-5 pt-1">
+                <!-- Timeline Item 1 -->
+                <div class="relative pl-6 border-l-[2px] border-charcoal space-y-1">
+                  <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-terracotta border-[1.5px] border-charcoal"></div>
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <h3 class="font-sans text-base font-bold text-charcoal">Bina Nusantara University (BINUS)</h3>
+                    <span class="font-mono text-[11px] bg-blue-50 text-cobalt px-2.5 py-0.5 border border-charcoal rounded-full font-medium">Sep 2024 – Present</span>
+                  </div>
+                  <p class="font-sans text-sm text-zinc-600">Bachelor of Computer Science (Undergraduate Degree)</p>
+                  <p class="font-mono text-xs text-zinc-500 leading-normal">Focus: Fullstack Developer, Software Engineering, Computational Algorithms, Object-Oriented Program</p>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative pl-6 border-l-[2px] border-charcoal space-y-1">
+                  <div class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-stone-200 border-[1.5px] border-charcoal"></div>
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <h3 class="font-sans text-base font-bold text-charcoal">SMK TI Bali Global Denpasar</h3>
+                    <span class="font-mono text-[11px] bg-stone-100 text-charcoal px-2.5 py-0.5 border border-charcoal rounded-full font-medium">Jul 2021 – May 2024</span>
+                  </div>
+                  <p class="font-sans text-sm text-zinc-600">Vocational High School Diploma · Software Engineering (RPL)</p>
+                  <p class="font-mono text-xs text-zinc-500 leading-normal">Accredited BNSP Junior Programmer qualification achieved upon graduation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Skills & Tooling Matrix -->
+          <div class="lg:col-span-6 flex flex-col gap-6 reveal active">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider font-medium text-terracotta mb-2">TECHNICAL SPECIFICATIONS</div>
+              <h2 class="font-bricolage text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">Skills &amp; Tooling</h2>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <!-- Web & Backend Engineering -->
+              <div class="bg-white border-[1.5px] border-charcoal rounded-lg p-5 shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs uppercase font-medium text-charcoal flex items-center gap-2">
+                    <span class="material-symbols-outlined text-terracotta text-[18px]">dns</span>
+                    Web &amp; Backend Engineering
+                  </span>
+                  <span class="font-mono text-[10px] uppercase text-zinc-500 font-medium">Primary Focus</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 bg-stone-100 border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">HTML5</span>
+                  <span class="px-2.5 py-1 bg-stone-100 border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">CSS3</span>
+                  <span class="px-2.5 py-1 bg-stone-100 border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">JavaScript</span>
+                  <span class="px-2.5 py-1 bg-stone-100 border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">PHP</span>
+                  <span class="px-2.5 py-1 bg-terracotta text-cream border-[1.5px] border-charcoal font-mono text-xs font-medium rounded-md">Laravel</span>
+                  <span class="px-2.5 py-1 bg-stone-100 border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">MySQL</span>
+                  <span class="px-2.5 py-1 bg-stone-100 border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">RESTful API</span>
+                  <span class="px-2.5 py-1 bg-stone-100 border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">Tailwind CSS</span>
+                </div>
+              </div>
+
+              <!-- Programming Languages -->
+              <div class="bg-white border-[1.5px] border-charcoal rounded-lg p-5 shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs uppercase font-medium text-charcoal flex items-center gap-2">
+                    <span class="material-symbols-outlined text-cobalt text-[18px]">code</span>
+                    Programming Languages
+                  </span>
+                  <span class="font-mono text-[10px] uppercase text-zinc-500 font-medium">Systems &amp; OOP</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 bg-cream border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">C</span>
+                  <span class="px-2.5 py-1 bg-cream border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">C++</span>
+                  <span class="px-2.5 py-1 bg-cream border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">Java</span>
+                  <span class="px-2.5 py-1 bg-cream border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">Python</span>
+                  <span class="px-2.5 py-1 bg-cream border-[1.5px] border-charcoal text-charcoal font-mono text-xs font-medium rounded-md">Go</span>
+                </div>
+              </div>
+
+              <!-- Language Proficiency -->
+              <div class="bg-white border-[1.5px] border-charcoal rounded-lg p-5 shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs uppercase font-medium text-charcoal flex items-center gap-2">
+                    <span class="material-symbols-outlined text-terracotta text-[18px]">translate</span>
+                    Language Proficiency
+                  </span>
+                  <span class="font-mono text-[10px] uppercase text-zinc-500 font-medium">Communication</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="p-3 bg-cream border-[1.5px] border-charcoal rounded-md flex items-center justify-between">
+                    <div>
+                      <span class="font-sans text-sm font-bold text-charcoal block">Indonesian</span>
+                      <span class="font-mono text-xs text-zinc-500">Native Proficiency</span>
+                    </div>
+                    <span class="font-mono text-xs px-2 py-0.5 bg-white border border-charcoal rounded font-medium">ID</span>
+                  </div>
+                  <div class="p-3 bg-cream border-[1.5px] border-charcoal rounded-md flex items-center justify-between">
+                    <div>
+                      <span class="font-sans text-sm font-bold text-charcoal block">English</span>
+                      <span class="font-mono text-xs text-zinc-500">TOEIC Certified: 330</span>
+                    </div>
+                    <span class="font-mono text-xs px-2 py-0.5 bg-blue-100 text-cobalt border border-charcoal rounded font-medium">ETS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience Section (#experience) -->
+    <section class="w-full border-b-[1.5px] border-charcoal" id="experience">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+        <div class="flex flex-col gap-2 mb-8 reveal active">
+          <div class="font-mono text-xs uppercase tracking-wider font-medium text-terracotta">02 / CAREER</div>
+          <h2 class="font-bricolage text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">Work Experience</h2>
+          <p class="font-sans text-base text-zinc-600 max-w-2xl leading-relaxed">
+            Pengalaman industri dalam menerapkan framework Laravel, optimalisasi database relasional MySQL, serta pengembangan fitur web operasional.
+          </p>
+        </div>
+
+        <!-- Interactive Expandable Accordion Card -->
+        <div class="w-full bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro overflow-hidden reveal active">
+          <!-- Accordion Header Button -->
+          <button id="experience-btn" type="button" aria-expanded="true" aria-controls="experience-details" class="w-full text-left p-5 sm:p-6 bg-stone-50 hover:bg-stone-100 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-[1.5px] border-charcoal cursor-pointer" onclick="toggleExperienceAccordion()">
+            <div class="flex items-start gap-4">
+              <span class="font-mono text-xl font-medium text-terracotta flex-shrink-0">01 ·</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-bricolage text-lg sm:text-xl font-bold text-charcoal">IT Support Intern</h3>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-blue-100 text-cobalt border border-charcoal rounded-full font-medium">On-site Internship</span>
+                </div>
+                <p class="font-sans text-sm text-zinc-600 mt-1 font-medium">PT Sentral Retailindo Dewata (Pepito)</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-stone-200">
+              <span class="font-mono text-xs text-zinc-500 uppercase font-medium">July 2022 – November 2022</span>
+              <span class="material-symbols-outlined text-charcoal text-[24px] transform rotate-180 transition-transform duration-200" id="accordion-arrow">expand_more</span>
+            </div>
+          </button>
+
+          <!-- Accordion Content Body -->
+          <div class="p-5 sm:p-8 space-y-6" id="experience-details">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-8 space-y-4">
+                <h4 class="font-mono text-xs uppercase tracking-wider font-medium text-charcoal">Key Responsibilities &amp; Outcomes</h4>
+                <ul class="space-y-3 font-sans text-sm sm:text-base text-zinc-700">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-terracotta text-[18px] mt-0.5 flex-shrink-0">arrow_right_alt</span>
+                    <span>Mempelajari dan menerapkan <strong class="text-charcoal font-semibold">Laravel framework</strong> untuk pengembangan aplikasi berbasis web yang modular dan terstruktur dalam lingkungan enterprise.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-terracotta text-[18px] mt-0.5 flex-shrink-0">arrow_right_alt</span>
+                    <span>Mengembangkan modul website responsif dan alat bantu web sesuai dengan kebutuhan proyek operasional internal serta target deadline.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-terracotta text-[18px] mt-0.5 flex-shrink-0">arrow_right_alt</span>
+                    <span>Mengintegrasikan fungsionalitas end-to-end menggunakan <strong class="text-charcoal font-semibold">PHP, Laravel, HTML, CSS, dan MySQL</strong> dengan validasi input yang aman.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-terracotta text-[18px] mt-0.5 flex-shrink-0">arrow_right_alt</span>
+                    <span>Membantu pengelolaan arsitektur database, menulis query optimasi, dan memastikan kelancaran integrasi antara sistem aplikasi dengan skema MySQL.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="lg:col-span-4 bg-cream border-[1.5px] border-charcoal rounded-md p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 font-medium block mb-2">Applied Technologies</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="font-mono text-xs px-2.5 py-1 bg-white border border-charcoal rounded-md">PHP</span>
+                    <span class="font-mono text-xs px-2.5 py-1 bg-white border border-charcoal rounded-md">Laravel</span>
+                    <span class="font-mono text-xs px-2.5 py-1 bg-white border border-charcoal rounded-md">MySQL</span>
+                    <span class="font-mono text-xs px-2.5 py-1 bg-white border border-charcoal rounded-md">HTML/CSS</span>
+                    <span class="font-mono text-xs px-2.5 py-1 bg-white border border-charcoal rounded-md">DB Architecture</span>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-stone-300 flex items-center justify-between font-mono text-[11px]">
+                  <span class="text-zinc-500">Location: Denpasar, Bali</span>
+                  <span class="text-terracotta font-medium">5 Months Duration</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Selected Projects Section (#projects) -->
+    <section class="w-full border-b-[1.5px] border-charcoal" id="projects">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+        
+        <!-- Header & Responsive Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal active">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-wider font-medium text-terracotta mb-2">03 / WORK</div>
+            <h2 class="font-bricolage text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">Selected Projects</h2>
+            <p class="font-sans text-sm sm:text-base text-zinc-600 mt-1 max-w-xl">
+              Kumpulan proyek rekayasa perangkat lunak, web application berbasis Laravel, NLP agent, dan aplikasi desktop.
+            </p>
+          </div>
+
+          <!-- Filter Tabs (Scrollable on small mobile) -->
+          <div class="overflow-x-auto no-scrollbar py-1">
+            <div class="inline-flex items-center gap-1.5 p-1.5 bg-stone-100 border-[1.5px] border-charcoal rounded-lg shadow-retro-sm">
+              <button class="project-tab-btn px-3.5 sm:px-4 py-1.5 font-mono text-xs uppercase font-medium rounded-md border-[1.5px] border-charcoal transition-all bg-terracotta text-cream shadow-retro-sm whitespace-nowrap" data-filter="all" onclick="filterProjects('all')">All (4)</button>
+              <button class="project-tab-btn px-3.5 sm:px-4 py-1.5 font-mono text-xs uppercase font-medium rounded-md border-[1.5px] border-transparent text-charcoal hover:border-charcoal hover:bg-white transition-all whitespace-nowrap" data-filter="webapp" onclick="filterProjects('webapp')">Web App</button>
+              <button class="project-tab-btn px-3.5 sm:px-4 py-1.5 font-mono text-xs uppercase font-medium rounded-md border-[1.5px] border-transparent text-charcoal hover:border-charcoal hover:bg-white transition-all whitespace-nowrap" data-filter="ai" onclick="filterProjects('ai')">AI &amp; Chatbot</button>
+              <button class="project-tab-btn px-3.5 sm:px-4 py-1.5 font-mono text-xs uppercase font-medium rounded-md border-[1.5px] border-transparent text-charcoal hover:border-charcoal hover:bg-white transition-all whitespace-nowrap" data-filter="desktop" onclick="filterProjects('desktop')">Desktop</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2x2 Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" id="projects-grid">
+          
+          <!-- Project 1: Debouquets -->
+          <div class="project-card flex flex-col justify-between bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all reveal active" data-category="webapp">
+            <div>
+              <!-- Visual Mockup Frame -->
+              <div class="w-full h-48 sm:h-52 bg-cream border-b-[1.5px] border-charcoal p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-medium bg-white px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">01 / WEB APP</span>
+                  <span class="font-mono text-[10px] bg-blue-100 text-cobalt px-2 py-0.5 border border-charcoal rounded-full font-medium">Academic Project</span>
+                </div>
+                <!-- Stylized UI Mockup -->
+                <div class="w-full flex items-center justify-center py-2">
+                  <div class="w-full max-w-[280px] bg-white border-[1.5px] border-charcoal p-3 rounded-md shadow-retro-sm space-y-2">
+                    <div class="flex items-center justify-between border-b border-zinc-200 pb-1 font-mono text-[10px] text-zinc-500">
+                      <div class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                        <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                        <span class="w-2 h-2 rounded-full bg-zinc-400"></span>
+                      </div>
+                      <span class="truncate">debouquets-shop.local</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                      <div class="h-10 bg-cream border border-zinc-300 rounded flex items-center justify-center text-terracotta">
+                        <span class="material-symbols-outlined text-[18px]">local_florist</span>
+                      </div>
+                      <div class="h-10 bg-cream border border-zinc-300 rounded flex items-center justify-center text-cobalt">
+                        <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+                      </div>
+                      <div class="h-10 bg-cream border border-zinc-300 rounded flex items-center justify-center text-charcoal">
+                        <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
+                  <span>E-COMMERCE CATALOG</span>
+                  <span>LARAVEL 10 / PHP</span>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="p-5 sm:p-6 space-y-3">
+                <h3 class="font-bricolage text-xl font-bold text-charcoal">Debouquets (Flower Shopping Website)</h3>
+                <p class="font-sans text-sm text-zinc-600 leading-relaxed">
+                  Platform e-commerce buket bunga berbasis web yang dilengkapi dengan katalog produk interaktif, keranjang belanja relasional, dan panel administrasi pemesanan.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">PHP</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">Laravel</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">MySQL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="p-5 sm:p-6 pt-0 border-t border-zinc-200 mt-2 pt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-medium">
+              <button class="inline-flex items-center gap-1 text-terracotta hover:text-charcoal transition-colors cursor-pointer py-1" onclick="openProjectModal('debouquets')">
+                <span>View Details / Preview</span>
+                <span class="material-symbols-outlined text-[16px]">visibility</span>
+              </button>
+              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+                <span>GitHub Repo</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 2: Euonia -->
+          <div class="project-card flex flex-col justify-between bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all reveal active" data-category="ai">
+            <div>
+              <!-- Visual Mockup Frame -->
+              <div class="w-full h-48 sm:h-52 bg-cream border-b-[1.5px] border-charcoal p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-medium bg-white px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">02 / AI &amp; CHATBOT</span>
+                  <span class="font-mono text-[10px] bg-blue-100 text-cobalt px-2 py-0.5 border border-charcoal rounded-full font-medium">Academic Project</span>
+                </div>
+                <!-- Stylized UI Mockup -->
+                <div class="w-full flex items-center justify-center py-2">
+                  <div class="w-full max-w-[280px] bg-white border-[1.5px] border-charcoal p-3 rounded-md shadow-retro-sm space-y-2">
+                    <div class="flex items-center justify-between border-b border-zinc-200 pb-1 font-mono text-[10px]">
+                      <span class="text-cobalt font-bold">EUONIA AI CORE</span>
+                      <span class="text-zinc-500">NLP MODEL</span>
+                    </div>
+                    <div class="space-y-1.5 font-mono text-[10px]">
+                      <div class="p-1.5 bg-cream text-charcoal rounded border border-zinc-300 truncate">
+                        User: "Feeling stressed with final exams."
+                      </div>
+                      <div class="p-1.5 bg-blue-100 text-cobalt rounded border border-charcoal truncate">
+                        Euonia: "Let’s break tasks into small chunks..."
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
+                  <span>CONVERSATIONAL AGENT</span>
+                  <span>PYTHON / NLP / JS</span>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="p-5 sm:p-6 space-y-3">
+                <h3 class="font-bricolage text-xl font-bold text-charcoal">Euonia (AI-Based Mental Health Chatbot)</h3>
+                <p class="font-sans text-sm text-zinc-600 leading-relaxed">
+                  Agen percakapan berbasis AI yang dirancang untuk memberikan panduan emosional awal yang empatik, strategi mitigasi stres, serta referensi pendampingan kesehatan mental.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">Python</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">NLP</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">Web API</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">JavaScript</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="p-5 sm:p-6 pt-0 border-t border-zinc-200 mt-2 pt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-medium">
+              <button class="inline-flex items-center gap-1 text-terracotta hover:text-charcoal transition-colors cursor-pointer py-1" onclick="openProjectModal('euonia')">
+                <span>View Details / Preview</span>
+                <span class="material-symbols-outlined text-[16px]">visibility</span>
+              </button>
+              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+                <span>GitHub Repo</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 3: Fitness Vals -->
+          <div class="project-card flex flex-col justify-between bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all reveal active" data-category="webapp">
+            <div>
+              <!-- Visual Mockup Frame -->
+              <div class="w-full h-48 sm:h-52 bg-cream border-b-[1.5px] border-charcoal p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-medium bg-white px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">03 / WEB APP</span>
+                  <span class="font-mono text-[10px] bg-blue-100 text-cobalt px-2 py-0.5 border border-charcoal rounded-full font-medium">Academic Project</span>
+                </div>
+                <!-- Stylized UI Mockup -->
+                <div class="w-full flex items-center justify-center py-2">
+                  <div class="w-full max-w-[280px] bg-white border-[1.5px] border-charcoal p-3 rounded-md shadow-retro-sm space-y-2">
+                    <div class="flex items-center justify-between border-b border-zinc-200 pb-1 font-mono text-[10px]">
+                      <span class="text-terracotta font-bold">DAILY CALORIE TARGET</span>
+                      <span class="text-zinc-500">1,850 / 2,200 KCAL</span>
+                    </div>
+                    <div class="w-full h-3 bg-stone-100 rounded-sm border border-charcoal overflow-hidden flex">
+                      <div class="bg-terracotta w-[75%] h-full"></div>
+                      <div class="bg-cobalt w-[15%] h-full"></div>
+                    </div>
+                    <div class="flex justify-between font-mono text-[9px] text-zinc-500">
+                      <span>Protein: 140g</span>
+                      <span>Carbs: 190g</span>
+                      <span>Fats: 55g</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
+                  <span>NUTRITION ENGINE</span>
+                  <span>PHP / LARAVEL / MYSQL</span>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="p-5 sm:p-6 space-y-3">
+                <h3 class="font-bricolage text-xl font-bold text-charcoal">Fitness Vals (Fitness &amp; Nutrition Tracking)</h3>
+                <p class="font-sans text-sm text-zinc-600 leading-relaxed">
+                  Sistem monitoring kebugaran dan nutrisi harian untuk melacak asupan makronutrien (protein, karbohidrat, lemak), jadwal latihan, dan progres berat badan berkala.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">PHP</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">Laravel</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">MySQL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="p-5 sm:p-6 pt-0 border-t border-zinc-200 mt-2 pt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-medium">
+              <button class="inline-flex items-center gap-1 text-terracotta hover:text-charcoal transition-colors cursor-pointer py-1" onclick="openProjectModal('fitnessvals')">
+                <span>View Details / Preview</span>
+                <span class="material-symbols-outlined text-[16px]">visibility</span>
+              </button>
+              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+                <span>GitHub Repo</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 4: Library Management System -->
+          <div class="project-card flex flex-col justify-between bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all reveal active" data-category="desktop">
+            <div>
+              <!-- Visual Mockup Frame -->
+              <div class="w-full h-48 sm:h-52 bg-cream border-b-[1.5px] border-charcoal p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] font-medium bg-white px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">04 / DESKTOP</span>
+                  <span class="font-mono text-[10px] bg-blue-100 text-cobalt px-2 py-0.5 border border-charcoal rounded-full font-medium">Academic Project</span>
+                </div>
+                <!-- Stylized UI Mockup -->
+                <div class="w-full flex items-center justify-center py-2">
+                  <div class="w-full max-w-[280px] bg-white border-[1.5px] border-charcoal p-3 rounded-md shadow-retro-sm space-y-1.5">
+                    <div class="flex items-center justify-between bg-stone-100 px-2 py-1 border border-charcoal font-mono text-[10px]">
+                      <span class="font-bold text-charcoal">JFRAME: BookRegistry.java</span>
+                      <div class="flex gap-1">
+                        <span class="w-1.5 h-1.5 border border-charcoal"></span>
+                        <span class="w-1.5 h-1.5 border border-charcoal"></span>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1 text-[9px] font-mono text-zinc-600">
+                      <div class="p-1 border border-zinc-200 bg-cream truncate">ISBN: 978-013235</div>
+                      <div class="p-1 border border-zinc-200 bg-cream truncate">Status: Loaned</div>
+                      <div class="p-1 border border-zinc-200 bg-cream truncate">Dewey: 005.133</div>
+                      <div class="p-1 border border-zinc-200 bg-cream truncate">Due: 2025-04-12</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
+                  <span>STANDALONE GUI APPLIANCE</span>
+                  <span>JAVA SWING + JDBC</span>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="p-5 sm:p-6 space-y-3">
+                <h3 class="font-bricolage text-xl font-bold text-charcoal">Library Management Application</h3>
+                <p class="font-sans text-sm text-zinc-600 leading-relaxed">
+                  Aplikasi desktop berbasis Java Swing dan persistensi relational database melalui JDBC untuk sirkulasi buku perpustakaan, pencatatan anggota, dan penghitungan denda otomatis.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-1.5">
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">Java</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">Java Swing</span>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 bg-cream border border-charcoal rounded-md text-charcoal">MySQL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="p-5 sm:p-6 pt-0 border-t border-zinc-200 mt-2 pt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-medium">
+              <button class="inline-flex items-center gap-1 text-terracotta hover:text-charcoal transition-colors cursor-pointer py-1" onclick="openProjectModal('library')">
+                <span>View Details / Preview</span>
+                <span class="material-symbols-outlined text-[16px]">visibility</span>
+              </button>
+              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+                <span>GitHub Repo</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section (#certificates) -->
+    <section class="w-full border-b-[1.5px] border-charcoal" id="certificates">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+        
+        <div class="flex flex-col gap-2 mb-10 reveal active">
+          <div class="font-mono text-xs uppercase tracking-wider font-medium text-terracotta">04 / CREDENTIALS</div>
+          <h2 class="font-bricolage text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">Certifications &amp; Licensures</h2>
+          <p class="font-sans text-base text-zinc-600 max-w-2xl leading-relaxed">
+            Sertifikasi kompetensi profesi nasional dan tes kemampuan bahasa Inggris berstandar internasional.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          
+          <!-- Certificate 1: BNSP Junior Programmer -->
+          <div class="bg-white border-[1.5px] border-charcoal rounded-lg p-6 sm:p-8 shadow-retro flex flex-col justify-between gap-6 reveal active">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-mono text-[10px] font-medium bg-blue-100 text-cobalt px-2.5 py-0.5 border border-charcoal rounded-full">NATIONAL QUALIFICATION</span>
+                  <h3 class="font-bricolage text-xl font-bold text-charcoal mt-2">BNSP — Junior Programmer (2024)</h3>
+                  <p class="font-mono text-xs text-zinc-500 mt-1">Badan Nasional Sertifikasi Profesi (Indonesia)</p>
+                </div>
+                <div class="w-12 h-12 bg-cream border-[1.5px] border-charcoal rounded-lg flex items-center justify-center shadow-retro-sm flex-shrink-0">
+                  <span class="material-symbols-outlined text-terracotta text-[28px]">workspace_premium</span>
+                </div>
+              </div>
+
+              <p class="font-sans text-sm sm:text-base text-zinc-600 leading-relaxed">
+                Standar kompetensi kerja nasional Indonesia yang menguji pemahaman fundamental rekayasa perangkat lunak, algoritma pemrograman, konsep berorientasi objek (OOP), dan pengujian unit program.
+              </p>
+
+              <div class="p-3 bg-cream border border-charcoal rounded-md font-mono text-xs text-charcoal flex items-center justify-between">
+                <span>Status: Certified Junior Programmer</span>
+                <span class="font-medium text-cobalt">ACTIVE</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-zinc-200 flex items-center justify-between flex-wrap gap-2">
+              <span class="font-mono text-xs text-zinc-500">Issue Year: 2024</span>
+              <button type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-stone-100 hover:bg-white border-[1.5px] border-charcoal rounded-md font-mono text-xs uppercase font-medium text-charcoal shadow-retro-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer" onclick="openCertModal('bnsp')">
+                <span class="material-symbols-outlined text-[16px]">visibility</span>
+                <span>View Certificate</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Certificate 2: TOEIC ETS -->
+          <div class="bg-white border-[1.5px] border-charcoal rounded-lg p-6 sm:p-8 shadow-retro flex flex-col justify-between gap-6 reveal active">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-mono text-[10px] font-medium bg-stone-100 text-charcoal px-2.5 py-0.5 border border-charcoal rounded-full">STANDARDIZED TEST</span>
+                  <h3 class="font-bricolage text-xl font-bold text-charcoal mt-2">TOEIC Listening &amp; Reading</h3>
+                  <p class="font-mono text-xs text-zinc-500 mt-1">Educational Testing Service (ETS)</p>
+                </div>
+                <div class="w-12 h-12 bg-cream border-[1.5px] border-charcoal rounded-lg flex items-center justify-center shadow-retro-sm flex-shrink-0">
+                  <span class="material-symbols-outlined text-cobalt text-[28px]">spellcheck</span>
+                </div>
+              </div>
+
+              <p class="font-sans text-sm sm:text-base text-zinc-600 leading-relaxed">
+                Tes terstandarisasi internasional yang mengukur kecakapan berbahasa Inggris untuk lingkungan kerja profesional global, meliputi pemahaman audio bisnis dan teks dokumentasi teknis.
+              </p>
+
+              <div class="p-3 bg-cream border border-charcoal rounded-md font-mono text-xs text-charcoal flex items-center justify-between">
+                <span>Certified Score: 330</span>
+                <span class="font-medium text-terracotta">OFFICIAL RECORD</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-zinc-200 flex items-center justify-between flex-wrap gap-2">
+              <span class="font-mono text-xs text-zinc-500">Issued via ETS Global</span>
+              <button type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-stone-100 hover:bg-white border-[1.5px] border-charcoal rounded-md font-mono text-xs uppercase font-medium text-charcoal shadow-retro-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer" onclick="openCertModal('toeic')">
+                <span class="material-symbols-outlined text-[16px]">visibility</span>
+                <span>View Certificate</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- High-Contrast Dark Footer Section (#contact) -->
+  <footer class="w-full bg-darkest text-zinc-300 border-t-[2px] border-charcoal" id="contact">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-12">
+      
+      <!-- Upper 3-Column Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 pb-12 sm:pb-14 border-b border-zinc-800">
+        
+        <!-- Left Column: Wordmark, Tagline, & "Let's connect" Pill -->
+        <div class="md:col-span-6 flex flex-col items-start justify-between gap-6">
+          <div class="space-y-3">
+            <h2 class="font-fraunces text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center">
+              <span>Krisna Bagus Pratama</span>
+              <span class="text-terracotta text-3xl leading-none ml-0.5">.</span>
+            </h2>
+            <p class="font-sans text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
+              Membangun solusi perangkat lunak yang andal, efisien, dan berdampak nyata. Terbuka untuk peluang magang software engineer, proyek web, dan kolaborasi teknis.
+            </p>
+          </div>
+
+          <!-- Large Rounded White Pill Button -->
+          <a class="group inline-flex items-center gap-3 px-6 py-3 bg-white text-charcoal font-sans text-sm font-bold rounded-full shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:bg-cream active:scale-95 transition-all" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+            <span>Let’s connect</span>
+            <span class="w-7 h-7 rounded-full bg-charcoal text-white flex items-center justify-center group-hover:bg-terracotta transition-colors">
+              <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Middle Column: Explore Navigation -->
+        <div class="md:col-span-3 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-wider text-zinc-500 font-medium block">EXPLORE</span>
+          <ul class="space-y-2.5 font-sans text-sm text-zinc-400">
+            <li><a class="hover:text-white transition-colors" href="#about">About</a></li>
+            <li><a class="hover:text-white transition-colors" href="#experience">Experience</a></li>
+            <li><a class="hover:text-white transition-colors" href="#projects">Projects</a></li>
+            <li><a class="hover:text-white transition-colors" href="#certificates">Certificates</a></li>
+          </ul>
+        </div>
+
+        <!-- Right Column: Find Me Links -->
+        <div class="md:col-span-3 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-wider text-zinc-500 font-medium block">FIND ME</span>
+          <ul class="space-y-2.5 font-sans text-sm text-zinc-400">
+            <li>
+              <a class="inline-flex items-center gap-1.5 hover:text-white transition-colors" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+                <span>LinkedIn</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="inline-flex items-center gap-1.5 hover:text-white transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+                <span>GitHub Profile</span>
+                <span class="text-xs">↗</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="inline-flex items-center gap-1.5 text-left hover:text-white transition-colors cursor-pointer" onclick="copyText('krisna.pratama001@binus.ac.id', 'Email krisna.pratama001@binus.ac.id disalin!')">
+                <span>Salin Email</span>
+                <span class="material-symbols-outlined text-[14px] text-terracotta">content_copy</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Sub-Footer Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-zinc-500">
+        <div>© 2026 Krisna Bagus Pratama. All rights reserved.</div>
+        <div class="text-center">Malang, Indonesia · BINUS University</div>
+        <button type="button" class="hover:text-white font-medium inline-flex items-center gap-1 transition-colors cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          <span>Back to top ↑</span>
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Interactive Project Details Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-cream border-[2px] border-charcoal rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-retro-lg flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-4 bg-stone-100 border-b-[1.5px] border-charcoal flex items-center justify-between sticky top-0 bg-stone-100/95 backdrop-blur z-10">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-terracotta inline-block"></span>
+          <span id="modal-project-category" class="font-mono text-xs uppercase font-medium tracking-wider text-zinc-500">Project Detail</span>
+        </div>
+        <button type="button" aria-label="Close modal" class="w-8 h-8 rounded-md border-[1.5px] border-charcoal bg-white hover:bg-stone-200 flex items-center justify-center text-charcoal cursor-pointer" onclick="closeProjectModal()">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="p-5 sm:p-6 space-y-4">
+        <h3 id="modal-project-title" class="font-bricolage text-2xl font-bold text-charcoal">Project Title</h3>
+        
+        <div id="modal-project-visual" class="w-full min-h-[90px] bg-white border-[1.5px] border-charcoal rounded-md flex items-center justify-center p-4 shadow-retro-sm">
+          <!-- Injected via JS -->
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs uppercase tracking-wider font-medium text-charcoal">Overview</h4>
+          <p id="modal-project-desc" class="font-sans text-sm text-zinc-700 leading-relaxed">
+            Detailed project specifications.
+          </p>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs uppercase tracking-wider font-medium text-charcoal">Key Technical Highlights</h4>
+          <ul id="modal-project-bullets" class="space-y-1.5 font-sans text-xs sm:text-sm text-zinc-700">
+            <!-- Injected via JS -->
+          </ul>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs uppercase tracking-wider font-medium text-charcoal">Technologies Applied</h4>
+          <div id="modal-project-tags" class="flex flex-wrap gap-1.5">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 bg-stone-100 border-t-[1.5px] border-charcoal flex flex-wrap items-center justify-end gap-2.5 sticky bottom-0">
+        <button type="button" class="px-4 py-2 font-mono text-xs uppercase font-medium text-charcoal bg-white border-[1.5px] border-charcoal rounded-md shadow-retro-sm cursor-pointer hover:bg-stone-50" onclick="closeProjectModal()">
+          Close Window
+        </button>
+        <a id="modal-project-repo" class="px-4 py-2 font-mono text-xs uppercase font-medium text-cream bg-terracotta border-[1.5px] border-charcoal rounded-md shadow-retro-sm flex items-center gap-1 hover:bg-terracotta-dark" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+          <span>Inquire on LinkedIn</span>
+          <span class="text-xs">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive CV Viewer Modal -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-cream border-[2px] border-charcoal rounded-lg max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-retro-lg flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-4 bg-stone-100 border-b-[1.5px] border-charcoal flex items-center justify-between sticky top-0 bg-stone-100/95 backdrop-blur z-10">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-terracotta text-[20px]">description</span>
+          <span class="font-mono text-xs uppercase font-medium tracking-wider text-charcoal truncate">Curriculum Vitae — Krisna Bagus Pratama</span>
+        </div>
+        <button type="button" aria-label="Close modal" class="w-8 h-8 rounded-md border-[1.5px] border-charcoal bg-white hover:bg-stone-200 flex items-center justify-center text-charcoal cursor-pointer" onclick="closeCvModal()">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Simulated Document Body (Print Ready) -->
+      <div id="cv-print-area" class="p-5 sm:p-8 bg-white m-2 sm:m-4 border-[1.5px] border-charcoal shadow-retro-sm space-y-6">
+        <!-- Header -->
+        <div class="border-b-[2px] border-charcoal pb-4 flex flex-col md:flex-row justify-between items-start md:items-end gap-3">
+          <div>
+            <h2 class="font-fraunces text-2xl sm:text-3xl font-bold text-charcoal">Krisna Bagus Pratama</h2>
+            <p class="font-mono text-xs text-terracotta font-medium uppercase mt-1">Full-Stack Developer · Computer Science Undergraduate</p>
+          </div>
+          <div class="font-mono text-[11px] text-zinc-600 text-left md:text-right space-y-0.5">
+            <p>Malang, Jawa Timur, Indonesia</p>
+            <p>krisna.pratama001@binus.ac.id</p>
+            <p>+62 878-5902-4246</p>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-xs uppercase font-medium tracking-wider text-charcoal border-b border-zinc-200 pb-1">Professional Profile</h4>
+          <p class="font-sans text-xs sm:text-sm text-zinc-700 leading-relaxed">
+            Mahasiswa Ilmu Komputer di Universitas Bina Nusantara yang tersertifikasi BNSP Junior Programmer. Memiliki keahlian dalam arsitektur Full-Stack MVC Laravel, perancangan database relasional MySQL, integrasi RESTful API, dan algoritma berorientasi objek yang rapi dan terukur.
+          </p>
+        </div>
+
+        <!-- Education -->
+        <div class="space-y-2.5">
+          <h4 class="font-mono text-xs uppercase font-medium tracking-wider text-charcoal border-b border-zinc-200 pb-1">Education</h4>
+          <div class="space-y-3 font-sans text-xs sm:text-sm">
+            <div class="flex flex-col sm:flex-row sm:justify-between items-start gap-1">
+              <div>
+                <strong class="text-charcoal font-semibold text-sm">Bina Nusantara University (BINUS)</strong>
+                <p class="text-zinc-600">Bachelor of Computer Science (Undergraduate Degree)</p>
+              </div>
+              <span class="font-mono text-[11px] text-zinc-500 font-medium">Sep 2024 – Present</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between items-start gap-1">
+              <div>
+                <strong class="text-charcoal font-semibold text-sm">SMK TI Bali Global Denpasar</strong>
+                <p class="text-zinc-600">Software Engineering (RPL) · Certified BNSP Junior Programmer</p>
+              </div>
+              <span class="font-mono text-[11px] text-zinc-500 font-medium">Jul 2021 – May 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="space-y-2.5">
+          <h4 class="font-mono text-xs uppercase font-medium tracking-wider text-charcoal border-b border-zinc-200 pb-1">Industry Experience</h4>
+          <div class="font-sans text-xs sm:text-sm space-y-1">
+            <div class="flex flex-col sm:flex-row sm:justify-between items-start gap-1">
+              <div>
+                <strong class="text-charcoal font-semibold text-sm">IT Support Intern — PT Sentral Retailindo Dewata (Pepito)</strong>
+                <p class="text-zinc-600 mt-0.5">Pengembangan modul web aplikasi Laravel, pengelolaan query database MySQL, dan pemeliharaan sistem informasi internal.</p>
+              </div>
+              <span class="font-mono text-[11px] text-zinc-500 font-medium whitespace-nowrap">Jul 2022 – Nov 2022</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Credentials -->
+        <div class="space-y-2.5">
+          <h4 class="font-mono text-xs uppercase font-medium tracking-wider text-charcoal border-b border-zinc-200 pb-1">Certifications &amp; Scores</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-sans text-xs sm:text-sm">
+            <div class="p-2.5 border border-zinc-200 bg-cream rounded-md">
+              <span class="font-bold text-charcoal block">BNSP Junior Programmer (2024)</span>
+              <span class="font-mono text-[10px] text-zinc-500">Badan Nasional Sertifikasi Profesi (Indonesia)</span>
+            </div>
+            <div class="p-2.5 border border-zinc-200 bg-cream rounded-md">
+              <span class="font-bold text-charcoal block">TOEIC Listening &amp; Reading (Score: 330)</span>
+              <span class="font-mono text-[10px] text-zinc-500">Educational Testing Service (ETS Global)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 bg-stone-100 border-t-[1.5px] border-charcoal flex flex-wrap items-center justify-between gap-3 sticky bottom-0">
+        <span class="font-mono text-[11px] text-zinc-500 hidden sm:inline">Format Siap Cetak A4</span>
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <button type="button" class="px-4 py-2 font-mono text-xs uppercase font-medium text-charcoal bg-white border-[1.5px] border-charcoal rounded-md shadow-retro-sm hover:bg-stone-50 cursor-pointer" onclick="closeCvModal()">
+            Close
+          </button>
+          <button type="button" class="px-4 py-2 font-mono text-xs uppercase font-medium text-cream bg-terracotta border-[1.5px] border-charcoal rounded-md shadow-retro-sm flex items-center gap-1.5 hover:bg-terracotta-dark cursor-pointer" onclick="printCv()">
+            <span class="material-symbols-outlined text-[16px]">print</span>
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Certificate Preview Modal -->
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-cream border-[2px] border-charcoal rounded-lg max-w-lg w-full shadow-retro-lg flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-4 bg-stone-100 border-b-[1.5px] border-charcoal flex items-center justify-between">
+        <span class="font-mono text-xs uppercase font-medium tracking-wider text-charcoal flex items-center gap-2">
+          <span class="material-symbols-outlined text-terracotta text-[18px]">verified</span>
+          Certificate Verification
+        </span>
+        <button type="button" aria-label="Close modal" class="w-8 h-8 rounded-md border-[1.5px] border-charcoal bg-white hover:bg-stone-200 flex items-center justify-center text-charcoal cursor-pointer" onclick="closeCertModal()">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Certificate Document Mock -->
+      <div class="p-5 sm:p-6">
+        <div class="p-6 bg-white border-[1.5px] border-charcoal rounded-md shadow-retro-sm text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-full bg-cream border border-charcoal flex items-center justify-center">
+            <span id="cert-modal-icon" class="material-symbols-outlined text-terracotta text-[28px]">stars</span>
+          </div>
+          <span id="cert-modal-issuer" class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 block">Badan Nasional Sertifikasi Profesi</span>
+          <h3 id="cert-modal-title" class="font-bricolage text-xl text-charcoal font-bold">Certificate Title</h3>
+          <p class="font-sans text-sm text-zinc-600">Diberikan secara sah kepada: <strong class="text-charcoal font-semibold">Krisna Bagus Pratama</strong></p>
+          <p id="cert-modal-desc" class="font-sans text-xs text-zinc-500 leading-relaxed pt-1">
+            Deskripsi sertifikasi kompetensi.
+          </p>
+          <div class="p-2.5 bg-cream text-xs font-mono text-charcoal rounded border border-charcoal mt-2">
+            Status Dokumen: Terverifikasi Resmi · Aktif
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 bg-stone-100 border-t-[1.5px] border-charcoal flex items-center justify-end">
+        <button type="button" class="px-4 py-2 font-mono text-xs uppercase font-medium text-charcoal bg-white border-[1.5px] border-charcoal rounded-md shadow-retro-sm hover:bg-stone-50 cursor-pointer" onclick="closeCertModal()">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Interaction Script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
