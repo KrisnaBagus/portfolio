@@ -203,8 +203,8 @@
           </div>
 
           <!-- Right Column: Editorial Portrait with Retro Badges -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end reveal active pt-4 pb-2">
-            <div class="relative w-full max-w-[280px] sm:max-w-[340px] md:max-w-[370px] aspect-square mx-auto lg:mr-4">
+          <div class="lg:col-span-5 flex justify-center items-center reveal active pt-4 pb-2">
+            <div class="relative w-full max-w-[280px] sm:max-w-[340px] md:max-w-[370px] aspect-square mx-auto">
               <!-- Geometric Backing Card -->
               <div class="absolute inset-0 bg-[#F5EEDB] border-[2px] border-charcoal rounded-full translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3"></div>
               
@@ -212,7 +212,7 @@
               <div class="relative w-full h-full rounded-full overflow-hidden border-[2px] border-charcoal bg-stone-100 shadow-retro">
                 <img 
                   alt="Krisna Bagus Pratama" 
-                  class="w-full h-full object-cover object-[center_15%] hover:scale-105 transition-transform duration-500" 
+                  class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500" 
                   src="assets/images/krisna-profile.jpg"
                   onerror="this.onerror=null; this.src='assets/images/profile-placeholder.svg';"
                 />
@@ -236,8 +236,8 @@
 
               <!-- Badge 3: Stack -->
               <div class="absolute -bottom-2 left-1 sm:left-3 md:left-4 bg-white border-[1.5px] border-charcoal px-2.5 sm:px-3 py-1 rounded-md shadow-retro-sm flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-charcoal text-[15px] sm:text-[16px]">terminal</span>
-                <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase text-charcoal">PHP &amp; Laravel</span>
+                <span class="material-symbols-outlined text-charcoal text-[15px] sm:text-[16px]">code</span>
+                <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase text-charcoal">Software Engineering</span>
               </div>
 
               <!-- Badge 4: BINUS -->
@@ -503,40 +503,17 @@
           <!-- Project 1: Debouquets -->
           <div class="project-card flex flex-col justify-between bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all reveal active" data-category="webapp">
             <div>
-              <!-- Visual Mockup Frame -->
-              <div class="w-full h-48 sm:h-52 bg-cream border-b-[1.5px] border-charcoal p-4 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] font-medium bg-white px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">01 / WEB APP</span>
+              <!-- Visual Screenshot Frame -->
+              <div class="relative w-full h-48 sm:h-56 bg-cream border-b-[1.5px] border-charcoal overflow-hidden group">
+                <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-medium bg-white/95 backdrop-blur-sm px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">01 / WEB APP</span>
                   <span class="font-mono text-[10px] bg-blue-100 text-cobalt px-2 py-0.5 border border-charcoal rounded-full font-medium">Academic Project</span>
                 </div>
-                <!-- Stylized UI Mockup -->
-                <div class="w-full flex items-center justify-center py-2">
-                  <div class="w-full max-w-[280px] bg-white border-[1.5px] border-charcoal p-3 rounded-md shadow-retro-sm space-y-2">
-                    <div class="flex items-center justify-between border-b border-zinc-200 pb-1 font-mono text-[10px] text-zinc-500">
-                      <div class="flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-                        <span class="w-2 h-2 rounded-full bg-cobalt"></span>
-                        <span class="w-2 h-2 rounded-full bg-zinc-400"></span>
-                      </div>
-                      <span class="truncate">debouquets-shop.local</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                      <div class="h-10 bg-cream border border-zinc-300 rounded flex items-center justify-center text-terracotta">
-                        <span class="material-symbols-outlined text-[18px]">local_florist</span>
-                      </div>
-                      <div class="h-10 bg-cream border border-zinc-300 rounded flex items-center justify-center text-cobalt">
-                        <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
-                      </div>
-                      <div class="h-10 bg-cream border border-zinc-300 rounded flex items-center justify-center text-charcoal">
-                        <span class="material-symbols-outlined text-[18px]">receipt_long</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-                  <span>E-COMMERCE CATALOG</span>
-                  <span>LARAVEL 10 / PHP</span>
-                </div>
+                <img 
+                  src="assets/images/project-debouquets.jpg" 
+                  alt="Debouquets Flower Shopping Website" 
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
 
               <!-- Body -->
@@ -559,7 +536,7 @@
                 <span>View Details / Preview</span>
                 <span class="material-symbols-outlined text-[16px]">visibility</span>
               </button>
-              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://github.com/KrisnaBagus/Debouquets-Flower-Shopping-Website-" rel="noopener noreferrer" target="_blank">
                 <span>GitHub Repo</span>
                 <span class="text-xs">↗</span>
               </a>
@@ -569,33 +546,17 @@
           <!-- Project 2: Euonia -->
           <div class="project-card flex flex-col justify-between bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all reveal active" data-category="ai">
             <div>
-              <!-- Visual Mockup Frame -->
-              <div class="w-full h-48 sm:h-52 bg-cream border-b-[1.5px] border-charcoal p-4 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] font-medium bg-white px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">02 / AI &amp; CHATBOT</span>
+              <!-- Visual Screenshot Frame -->
+              <div class="relative w-full h-48 sm:h-56 bg-[#041a1a] border-b-[1.5px] border-charcoal overflow-hidden group flex items-center justify-center">
+                <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-medium bg-white/95 backdrop-blur-sm px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">02 / AI &amp; CHATBOT</span>
                   <span class="font-mono text-[10px] bg-blue-100 text-cobalt px-2 py-0.5 border border-charcoal rounded-full font-medium">Academic Project</span>
                 </div>
-                <!-- Stylized UI Mockup -->
-                <div class="w-full flex items-center justify-center py-2">
-                  <div class="w-full max-w-[280px] bg-white border-[1.5px] border-charcoal p-3 rounded-md shadow-retro-sm space-y-2">
-                    <div class="flex items-center justify-between border-b border-zinc-200 pb-1 font-mono text-[10px]">
-                      <span class="text-cobalt font-bold">EUONIA AI CORE</span>
-                      <span class="text-zinc-500">NLP MODEL</span>
-                    </div>
-                    <div class="space-y-1.5 font-mono text-[10px]">
-                      <div class="p-1.5 bg-cream text-charcoal rounded border border-zinc-300 truncate">
-                        User: "Feeling stressed with final exams."
-                      </div>
-                      <div class="p-1.5 bg-blue-100 text-cobalt rounded border border-charcoal truncate">
-                        Euonia: "Let’s break tasks into small chunks..."
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-                  <span>CONVERSATIONAL AGENT</span>
-                  <span>PYTHON / NLP / JS</span>
-                </div>
+                <img 
+                  src="assets/images/project-euonia.png" 
+                  alt="Euonia AI-Based Mental Health Chatbot" 
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
 
               <!-- Body -->
@@ -619,7 +580,7 @@
                 <span>View Details / Preview</span>
                 <span class="material-symbols-outlined text-[16px]">visibility</span>
               </button>
-              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://github.com/KrisnaBagus/Euonia-AI-Based-Mental-Health-Chatbot-" rel="noopener noreferrer" target="_blank">
                 <span>GitHub Repo</span>
                 <span class="text-xs">↗</span>
               </a>
@@ -629,34 +590,17 @@
           <!-- Project 3: Fitness Vals -->
           <div class="project-card flex flex-col justify-between bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all reveal active" data-category="webapp">
             <div>
-              <!-- Visual Mockup Frame -->
-              <div class="w-full h-48 sm:h-52 bg-cream border-b-[1.5px] border-charcoal p-4 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] font-medium bg-white px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">03 / WEB APP</span>
+              <!-- Visual Screenshot Frame -->
+              <div class="relative w-full h-48 sm:h-56 bg-cream border-b-[1.5px] border-charcoal overflow-hidden group">
+                <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-medium bg-white/95 backdrop-blur-sm px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">03 / WEB APP</span>
                   <span class="font-mono text-[10px] bg-blue-100 text-cobalt px-2 py-0.5 border border-charcoal rounded-full font-medium">Academic Project</span>
                 </div>
-                <!-- Stylized UI Mockup -->
-                <div class="w-full flex items-center justify-center py-2">
-                  <div class="w-full max-w-[280px] bg-white border-[1.5px] border-charcoal p-3 rounded-md shadow-retro-sm space-y-2">
-                    <div class="flex items-center justify-between border-b border-zinc-200 pb-1 font-mono text-[10px]">
-                      <span class="text-terracotta font-bold">DAILY CALORIE TARGET</span>
-                      <span class="text-zinc-500">1,850 / 2,200 KCAL</span>
-                    </div>
-                    <div class="w-full h-3 bg-stone-100 rounded-sm border border-charcoal overflow-hidden flex">
-                      <div class="bg-terracotta w-[75%] h-full"></div>
-                      <div class="bg-cobalt w-[15%] h-full"></div>
-                    </div>
-                    <div class="flex justify-between font-mono text-[9px] text-zinc-500">
-                      <span>Protein: 140g</span>
-                      <span>Carbs: 190g</span>
-                      <span>Fats: 55g</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-                  <span>NUTRITION ENGINE</span>
-                  <span>PHP / LARAVEL / MYSQL</span>
-                </div>
+                <img 
+                  src="assets/images/project-fitnessvals.jpg" 
+                  alt="Fitness Vals Gym &amp; Nutrition Tracking" 
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
 
               <!-- Body -->
@@ -679,7 +623,7 @@
                 <span>View Details / Preview</span>
                 <span class="material-symbols-outlined text-[16px]">visibility</span>
               </button>
-              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://github.com/KrisnaBagus/WebsiteFitnessVals" rel="noopener noreferrer" target="_blank">
                 <span>GitHub Repo</span>
                 <span class="text-xs">↗</span>
               </a>
@@ -689,34 +633,17 @@
           <!-- Project 4: Library Management System -->
           <div class="project-card flex flex-col justify-between bg-white border-[1.5px] border-charcoal rounded-lg shadow-retro hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-retro-lg transition-all reveal active" data-category="desktop">
             <div>
-              <!-- Visual Mockup Frame -->
-              <div class="w-full h-48 sm:h-52 bg-cream border-b-[1.5px] border-charcoal p-4 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] font-medium bg-white px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">04 / DESKTOP</span>
+              <!-- Visual Screenshot Frame -->
+              <div class="relative w-full h-48 sm:h-56 bg-stone-100 border-b-[1.5px] border-charcoal overflow-hidden group flex items-center justify-center">
+                <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-medium bg-white/95 backdrop-blur-sm px-2 py-0.5 border border-charcoal rounded shadow-retro-sm">04 / DESKTOP</span>
                   <span class="font-mono text-[10px] bg-blue-100 text-cobalt px-2 py-0.5 border border-charcoal rounded-full font-medium">Academic Project</span>
                 </div>
-                <!-- Stylized UI Mockup -->
-                <div class="w-full flex items-center justify-center py-2">
-                  <div class="w-full max-w-[280px] bg-white border-[1.5px] border-charcoal p-3 rounded-md shadow-retro-sm space-y-1.5">
-                    <div class="flex items-center justify-between bg-stone-100 px-2 py-1 border border-charcoal font-mono text-[10px]">
-                      <span class="font-bold text-charcoal">JFRAME: BookRegistry.java</span>
-                      <div class="flex gap-1">
-                        <span class="w-1.5 h-1.5 border border-charcoal"></span>
-                        <span class="w-1.5 h-1.5 border border-charcoal"></span>
-                      </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1 text-[9px] font-mono text-zinc-600">
-                      <div class="p-1 border border-zinc-200 bg-cream truncate">ISBN: 978-013235</div>
-                      <div class="p-1 border border-zinc-200 bg-cream truncate">Status: Loaned</div>
-                      <div class="p-1 border border-zinc-200 bg-cream truncate">Dewey: 005.133</div>
-                      <div class="p-1 border border-zinc-200 bg-cream truncate">Due: 2025-04-12</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-                  <span>STANDALONE GUI APPLIANCE</span>
-                  <span>JAVA SWING + JDBC</span>
-                </div>
+                <img 
+                  src="assets/images/project-library.jpg" 
+                  alt="E-Perpustakaan Library Management Application" 
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
 
               <!-- Body -->
@@ -739,7 +666,7 @@
                 <span>View Details / Preview</span>
                 <span class="material-symbols-outlined text-[16px]">visibility</span>
               </button>
-              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://www.linkedin.com/in/krisna-bagus-pratama-372137299/" rel="noopener noreferrer" target="_blank">
+              <a class="inline-flex items-center gap-1 text-charcoal hover:text-cobalt transition-colors py-1" href="https://github.com/KrisnaBagus/LibraryManagementApplication" rel="noopener noreferrer" target="_blank">
                 <span>GitHub Repo</span>
                 <span class="text-xs">↗</span>
               </a>
@@ -885,7 +812,7 @@
               </a>
             </li>
             <li>
-              <a class="inline-flex items-center gap-1.5 hover:text-white transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+              <a class="inline-flex items-center gap-1.5 hover:text-white transition-colors" href="https://github.com/KrisnaBagus" rel="noopener noreferrer" target="_blank">
                 <span>GitHub Profile</span>
                 <span class="text-xs">↗</span>
               </a>

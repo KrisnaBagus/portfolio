@@ -6,8 +6,8 @@
 // 1. Role Text Cycling Effect
 const roles = [
   "Full-Stack Developer",
+  "Software Engineering",
   "Computer Science Undergraduate",
-  "Backend & Laravel Enthusiast",
   "BNSP Certified Junior Programmer"
 ];
 let roleIndex = 0;
@@ -163,12 +163,10 @@ const projectData = {
       "Designed order tracking and status workflow from pending to shipped."
     ],
     tags: ["PHP", "Laravel", "MySQL", "JavaScript", "HTML5", "CSS3", "Responsive UI"],
-    repoUrl: "https://www.linkedin.com/in/krisna-bagus-pratama-372137299/",
+    repoUrl: "https://github.com/KrisnaBagus/Debouquets-Flower-Shopping-Website-",
     visualHtml: `
-      <div class="flex flex-col items-center justify-center gap-2 text-center p-3">
-        <span class="material-symbols-outlined text-terracotta text-3xl">local_florist</span>
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-charcoal">Debouquets Floral E-Commerce System</span>
-        <span class="font-mono text-[11px] text-zinc-500">Fullstack Laravel MVC · MySQL Relational Schema</span>
+      <div class="w-full rounded-md overflow-hidden border-[1.5px] border-charcoal shadow-retro-sm">
+        <img src="assets/images/project-debouquets.jpg" alt="Debouquets Flower Shopping Website Preview" class="w-full max-h-72 object-cover object-top hover:scale-102 transition-transform duration-300">
       </div>`
   },
   euonia: {
@@ -182,12 +180,10 @@ const projectData = {
       "Built clean, reassuring chat interface optimized for mobile and desktop screens."
     ],
     tags: ["Python", "Natural Language Processing", "Web APIs", "JavaScript", "Async DOM", "Conversational AI"],
-    repoUrl: "https://www.linkedin.com/in/krisna-bagus-pratama-372137299/",
+    repoUrl: "https://github.com/KrisnaBagus/Euonia-AI-Based-Mental-Health-Chatbot-",
     visualHtml: `
-      <div class="flex flex-col items-center justify-center gap-2 text-center p-3">
-        <span class="material-symbols-outlined text-cobalt text-3xl">smart_toy</span>
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-charcoal">Euonia Neural NLP Conversational Agent</span>
-        <span class="font-mono text-[11px] text-zinc-500">Python NLP · Contextual Dialogue · Emotional Support</span>
+      <div class="w-full rounded-md overflow-hidden border-[1.5px] border-charcoal shadow-retro-sm bg-[#041a1a]">
+        <img src="assets/images/project-euonia.png" alt="Euonia AI-Based Mental Health Chatbot Preview" class="w-full max-h-72 object-cover object-center hover:scale-102 transition-transform duration-300">
       </div>`
   },
   fitnessvals: {
@@ -201,12 +197,10 @@ const projectData = {
       "Created visual macronutrient progress bars and calorie budgeting calculators."
     ],
     tags: ["PHP", "Laravel", "MySQL", "JavaScript", "Data Analytics", "Fitness Algorithms"],
-    repoUrl: "https://www.linkedin.com/in/krisna-bagus-pratama-372137299/",
+    repoUrl: "https://github.com/KrisnaBagus/WebsiteFitnessVals",
     visualHtml: `
-      <div class="flex flex-col items-center justify-center gap-2 text-center p-3">
-        <span class="material-symbols-outlined text-terracotta text-3xl">fitness_center</span>
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-charcoal">Fitness Vals Nutrition & Workout Engine</span>
-        <span class="font-mono text-[11px] text-zinc-500">Laravel Full-Stack · Calorie & Macro Calculator</span>
+      <div class="w-full rounded-md overflow-hidden border-[1.5px] border-charcoal shadow-retro-sm">
+        <img src="assets/images/project-fitnessvals.jpg" alt="Fitness Vals Preview" class="w-full max-h-72 object-cover object-top hover:scale-102 transition-transform duration-300">
       </div>`
   },
   library: {
@@ -220,12 +214,10 @@ const projectData = {
       "Added multi-criteria search filtering by ISBN, Author, Title, and Classification code."
     ],
     tags: ["Java", "Java Swing", "MySQL", "JDBC", "Desktop Architecture", "OOP"],
-    repoUrl: "https://www.linkedin.com/in/krisna-bagus-pratama-372137299/",
+    repoUrl: "https://github.com/KrisnaBagus/LibraryManagementApplication",
     visualHtml: `
-      <div class="flex flex-col items-center justify-center gap-2 text-center p-3">
-        <span class="material-symbols-outlined text-charcoal text-3xl">menu_book</span>
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-charcoal">Java Swing Desktop Circulation Appliance</span>
-        <span class="font-mono text-[11px] text-zinc-500">Java Swing GUI · MySQL JDBC Connector · Circulation Engine</span>
+      <div class="w-full rounded-md overflow-hidden border-[1.5px] border-charcoal shadow-retro-sm bg-stone-100 flex items-center justify-center p-2">
+        <img src="assets/images/project-library.jpg" alt="E-Perpustakaan Library Management Application Preview" class="w-full max-h-72 object-contain hover:scale-102 transition-transform duration-300">
       </div>`
   }
 };
@@ -249,6 +241,11 @@ function openProjectModal(key) {
   const repoLink = document.getElementById('modal-project-repo');
   if (repoLink && data.repoUrl) {
     repoLink.href = data.repoUrl;
+    if (data.repoUrl.includes('github.com')) {
+      repoLink.innerHTML = '<span>View GitHub Repo</span><span class="text-xs">↗</span>';
+    } else {
+      repoLink.innerHTML = '<span>Inquire on LinkedIn</span><span class="text-xs">↗</span>';
+    }
   }
 
   modal.classList.remove('hidden');
