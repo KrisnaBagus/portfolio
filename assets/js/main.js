@@ -152,8 +152,26 @@ function toggleExperienceAccordion() {
 
 // 7. Project Modal Data Dictionary & Modal Handlers
 const projectData = {
+  barabox: {
+    category: "01 / MOBILE APP · ANDROID (v1.0.11)",
+    title: "BaraBox X Butcher & Grill Pack",
+    desc: "Aplikasi Android berbasis Kotlin & Jetpack Compose untuk merencanakan, menyusun paket custom, dan memesan kebutuhan BBQ outdoor maupun indoor di area Batu & Malang—lengkap dengan peta rekomendasi spot, penjadwalan kirim/jemput, pembayaran 50/50, dan alur pemesanan yang menggunakan Supabase.",
+    bullets: [
+      "Dibangun dengan arsitektur MVVM modern menggunakan Kotlin dan Jetpack Compose.",
+      "Integrasi peta rekomendasi spot BBQ outdoor/indoor di area Batu & Malang menggunakan osmdroid.",
+      "Fitur Custom Package Builder untuk menyusun paket daging, peralatan sewa, dan kebutuhan BBQ sesuai jumlah peserta.",
+      "Sistem penjadwalan pengiriman dan penjemputan peralatan berbasis slot waktu dengan alur pembayaran DP 50% / pelunasan 50%.",
+      "Backend, autentikasi, manajemen pesanan, dan status tracking real-time menggunakan Supabase."
+    ],
+    tags: ["Kotlin", "Jetpack Compose", "Supabase", "MVVM", "osmdroid", "Android"],
+    repoUrl: "https://github.com/KrisnaBagus/BaraboxApp",
+    visualHtml: `
+      <div class="w-full rounded-md overflow-hidden border-[1.5px] border-charcoal shadow-retro-sm bg-[#1f130d]">
+        <img src="assets/images/project-barabox.jpg" alt="BaraBox X Butcher & Grill Pack Preview" class="w-full max-h-72 object-cover object-center hover:scale-102 transition-transform duration-300">
+      </div>`
+  },
   debouquets: {
-    category: "01 / WEB APP · ACADEMIC PROJECT",
+    category: "02 / WEB APP · ACADEMIC PROJECT",
     title: "Debouquets (Flower Shopping Website)",
     desc: "A bespoke floral e-commerce platform built on Laravel and MySQL tailored to custom arrangement orders. Implements complete guest-to-customer flows, product browsing by occasion, catalog search, relational cart storage, and checkout summaries with clean validation.",
     bullets: [
@@ -170,7 +188,7 @@ const projectData = {
       </div>`
   },
   euonia: {
-    category: "02 / AI & CHATBOT · ACADEMIC PROJECT",
+    category: "03 / AI & CHATBOT · ACADEMIC PROJECT",
     title: "Euonia (AI-Based Mental Health Chatbot)",
     desc: "A conversational artificial intelligence web tool created to provide accessible, empathetic mental wellness dialogue and structured cognitive-behavioral self-reflection prompts. Designed to lower the threshold for seeking mental guidance.",
     bullets: [
@@ -187,7 +205,7 @@ const projectData = {
       </div>`
   },
   fitnessvals: {
-    category: "03 / WEB APP · ACADEMIC PROJECT",
+    category: "04 / WEB APP · ACADEMIC PROJECT",
     title: "Fitness Vals (Fitness & Nutrition Tracking)",
     desc: "A health management portal enabling users to log meals, compute macronutrient distributions (protein, carbs, fats), monitor hydration levels, and catalog workout sessions against personalized wellness goals.",
     bullets: [
@@ -204,7 +222,7 @@ const projectData = {
       </div>`
   },
   library: {
-    category: "04 / DESKTOP · ACADEMIC PROJECT",
+    category: "05 / DESKTOP · ACADEMIC PROJECT",
     title: "Library Management Application",
     desc: "A robust desktop standalone application created with Java Swing and relational database connections via JDBC. Facilitates librarian cataloging of books, member registrations, checkout loan monitoring, and fine calculation routines.",
     bullets: [
